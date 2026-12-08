@@ -33,6 +33,7 @@ const AdInsightsCenter = dynamic(() => import("@/components/admin/AdInsightsCent
 import { ContactRequestsInbox } from "@/components/admin/ContactRequestsInbox";
 import { BrandShowcaseCenter } from "@/components/admin/BrandShowcaseCenter";
 import { contactRequestNotifications, unreadContactRequestCount } from "@/lib/contact-requests";
+const ContentStudioCenter = dynamic(() => import("@/components/admin/content-studio/ContentStudioCenter").then((m) => m.ContentStudioCenter), { ssr: false });
 const PreAuditCenter = dynamic(() => import("@/components/admin/PreAuditCenter").then((m) => m.PreAuditCenter), { ssr: false });
 const ReportCenterPanel = dynamic(() => import("@/components/admin/ReportCenterPanel").then((m) => m.ReportCenterPanel), { ssr: false });
 const AgentHubCenter = dynamic(() => import("@/components/admin/AgentHubCenter").then((m) => m.AgentHubCenter), { ssr: false });
@@ -88,6 +89,7 @@ import { AdminSplitView } from "@/components/admin/workspace/AdminSplitView";
 import { AdminCompactKpiStrip } from "@/components/admin/workspace/AdminCompactKpiStrip";
 import { CUSTOMER_360_TABS, Customer360Header } from "@/components/admin/customer-profile/customer360-shared";
 import { adminNavigationGroups, adminNavigationItems, getAdminHref, getAdminSourceGroupItems } from "@/lib/admin-navigation";
+import { CS_LABELS } from "@/lib/content-studio/shared";
 import { canViewAccounting } from "@/lib/accounting-permissions";
 import { aiProviderKeyForApi, buildAiSelectionReason, labelForAiProvider, normalizeUnifiedAiProvider, unifiedAiProviderOptions, unifiedAiPriorityKeys } from "@/lib/ai-provider-options";
 import { CUSTOMER_MODULE_REGISTRY, CUSTOMER_PLATFORM_REGISTRY, DEFAULT_CUSTOMER_MODULES, DEFAULT_CUSTOMER_PLATFORMS, normalizeModuleKeys, normalizePlatformKeys } from "@/lib/customer-portal-registry";
@@ -1340,6 +1342,7 @@ export function AdminDashboard({
           {active === "Gelen Talepler" && <ContactRequestsInbox notify={notify} onRowsChange={(rows) => setContent((current) => ({ ...current, contactForms: rows }))} />}
           {active === "Markalar" && <BrandShowcaseCenter notify={notify} />}
           {active === "Teklif Merkezi" && <ProposalCenterPanel notify={notify} setActive={setActive} leads={content.leads || []} />}
+          {CS_LABELS.includes(active) && <ContentStudioCenter initialLabel={active} />}
           {active === "Ön İnceleme Merkezi" && <PreAuditCenter initialTab={preAuditInitialTab || undefined} initialLeadId={preAuditInitialLeadId || undefined} />}
           {active === "Rapor Merkezi" && <ReportCenterPanel content={content} notify={notify} />}
           {["HK Agent Hub", "Agent Hub", "Discord"].includes(active) && <AgentHubCenter content={content} notify={notify} onOpenCustomerDocuments={(companyId: string) => { setSelectedCompanyId(companyId); setActive("Belgeler"); }} />}

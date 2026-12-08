@@ -16,6 +16,7 @@ export const CUSTOMER_360_TABS = [
   "Müşteri Paneli Yetkileri",
   "Bağlantı Bilgileri",
   "Marka Varlıkları",
+  "İçerik Stüdyosu",
   "İletişim",
   "İletişim Geçmişi",
   "Satış Durumu",

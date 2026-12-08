@@ -1,4 +1,5 @@
 import type { AdminModule } from "@/lib/permissions";
+import { CS_SECTIONS } from "./content-studio/shared.ts";
 
 export type AdminNavigationItem = {
   label: string;
@@ -17,6 +18,14 @@ export type AdminNavigationGroup = {
 };
 
 const adminNavigationSourceGroups: AdminNavigationGroup[] = [
+  {
+    label: "AI İçerik Stüdyosu",
+    description: "HK Content Studio Pro ile hibrit üretim: plan web'de, üretim yetkili Mac'te.",
+    icon: "Bot",
+    badge: "Stüdyo",
+    accent: "from-teal-500 via-cyan-400 to-amber-400",
+    items: CS_SECTIONS.map((s) => ({ label: s.label, slug: s.slug, module: "icerik-studyosu" as AdminModule, description: s.description }))
+  },
   {
     label: "Ana Merkez",
     description: "Günlük ajans özeti ve executive karar masası.",
@@ -248,6 +257,14 @@ const navigationGroupPlan = [
     badge: "AI",
     accent: "from-violet-500 via-purple-500 to-fuchsia-600",
     sources: ["Yapay Zekâ Merkezi", "İçerik & Medya"]
+  },
+  {
+    label: "AI İçerik Stüdyosu",
+    description: "Görsel üretim planı, kuyruk, galeri, onay ve teslim — üretim yetkili Mac'te.",
+    icon: "Bot",
+    badge: "Stüdyo",
+    accent: "from-teal-500 via-cyan-400 to-amber-400",
+    sources: ["AI İçerik Stüdyosu"]
   },
   {
     label: "Finans",

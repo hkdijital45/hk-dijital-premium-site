@@ -1,4 +1,5 @@
 "use client";
+import dynamic from "next/dynamic";
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
 import { useCallback, useEffect, useState, type ReactNode } from "react";
@@ -243,6 +244,8 @@ function googleMapsTarget(branch: any) {
   const query = [branch?.address, branch?.district, branch?.city, branch?.branch_name].filter(Boolean).join(" ");
   return query ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}` : "";
 }
+
+const CustomerContentStudioPanel = dynamic(() => import("@/components/admin/content-studio/ContentStudioCenter").then((m) => m.CustomerContentStudioPanel), { ssr: false });
 
 export function CustomerProfileModal({
   company,
@@ -742,6 +745,8 @@ export function CustomerProfileModal({
                 <IntegrationStatusGrid company={company} integration={integration} />
               ) : activeProfileTab === "Analiz" ? (
                 <CustomerAnalyticsPanel company={company} />
+              ) : activeProfileTab === "İçerik Stüdyosu" ? (
+                <CustomerContentStudioPanel companyId={company.id} />
               ) : activeProfileTab === "AI İçgörüleri" ? (
                 <CustomerAIInsightsPanel companyId={company.id} />
               ) : (
